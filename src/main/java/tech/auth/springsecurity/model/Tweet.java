@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,7 +23,8 @@ public class Tweet {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) @Column(name = "tweet_id")
     private Integer tweetId;
 
-    @Column(name = "user", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "user", nullable = false)
     private User user;
 
     @Column(name = "content", nullable = false)
