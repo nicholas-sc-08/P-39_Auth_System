@@ -21,4 +21,15 @@ public class Role {
 
     @Column(name = "name")
     private String name;
+
+    public enum Values {
+        ADMIN(1),
+        BASIC(2);
+
+        int roleId;
+
+        Values(int roleId) {
+            this.roleId = roleId;
+        }
+    }
 }
