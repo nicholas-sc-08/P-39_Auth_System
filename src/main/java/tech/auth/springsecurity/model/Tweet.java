@@ -21,10 +21,10 @@ public class Tweet {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) @Column(name = "tweet_id")
     private Integer tweetId;
 
-    @Column(name = "user")
+    @Column(name = "user", nullable = false)
     private User user;
 
-    @Column(name = "content")
+    @Column(name = "content", nullable = false)
     private String content;
 
     @Column(name = "creation_time_stamp")
